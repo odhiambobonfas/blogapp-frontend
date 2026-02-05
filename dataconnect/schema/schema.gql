@@ -1,0 +1,29 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  bio: String
+  profilePictureUrl: String
+}
+
+type Post @table {
+  title: String!
+  content: String!
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  slug: String
+  author: User
+}
+
+type Tag @table {
+  name: String!
+  createdAt: Timestamp!
+}
+
+type PostTag @table(key: ["post", "tag"]) {
+  post: Post!
+  tag: Tag!
+  createdAt: Timestamp!
+}
